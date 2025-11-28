@@ -266,7 +266,7 @@ class EnrollmentCreateSerializer(serializers.ModelSerializer):
         model = Enrollment
         fields = ['user', 'course']
     
-    def validate(self, data):
+    def validate(self, data): # type: ignore
         """Validar que un usuario no se inscriba dos veces al mismo curso"""
         user = data.get('user')
         course = data.get('course')
@@ -323,7 +323,7 @@ class CommentSerializer(serializers.ModelSerializer):
     
     def validate_rating(self, value):
         """Validar que si es review, debe tener rating"""
-        if self.initial_data.get('is_review') and not value:
+        if self.initial_data.get('is_review') and not value: # type: ignore
             raise serializers.ValidationError(
                 "Las reseñas deben incluir una calificación."
             )

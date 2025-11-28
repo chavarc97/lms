@@ -1,5 +1,5 @@
 services:
-  web:
+  web-lms:
     build: .
     command: python manage.py runserver 0.0.0:8500
     volumes:
@@ -7,9 +7,9 @@ services:
     ports:
       - "8500:8500"
     depends_on:
-      - db
+      - db-lms
   
-  db:
+  db-lms:
     image: postgres:15-alpine
     volumes:
       - postgres_data:/var/lib/postgresql/data/

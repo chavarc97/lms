@@ -45,7 +45,7 @@ class UserViewSet(viewsets.ModelViewSet):
     search_fields = ['username', 'email', 'first_name', 'last_name']
     ordering_fields = ['date_joined', 'username']
     
-    def get_serializer_class(self):
+    def get_serializer_class(self):  # pyright: ignore[reportIncompatibleMethodOverride]
         if self.action == 'create':
             return UserCreateSerializer
         elif self.action == 'list':
@@ -195,7 +195,7 @@ class CourseViewSet(viewsets.ModelViewSet):
     ordering_fields = ['created_at', 'price', 'title', 'published_at']
     lookup_field = 'slug'
     
-    def get_serializer_class(self):
+    def get_serializer_class(self): # pyright: ignore[reportIncompatibleMethodOverride]
         if self.action == 'list':
             return CourseListSerializer
         elif self.action in ['create', 'update', 'partial_update']:
@@ -298,7 +298,7 @@ class LessonViewSet(viewsets.ModelViewSet):
     search_fields = ['title', 'description', 'content']
     ordering_fields = ['order_index', 'created_at', 'duration_minutes']
     
-    def get_serializer_class(self):
+    def get_serializer_class(self): # pyright: ignore[reportIncompatibleMethodOverride]
         if self.action == 'list':
             return LessonListSerializer
         return LessonSerializer
@@ -353,7 +353,7 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
     search_fields = ['user__username', 'course__title']
     ordering_fields = ['enrolled_at', 'progress_percentage', 'last_accessed_at']
     
-    def get_serializer_class(self):
+    def get_serializer_class(self): # pyright: ignore[reportIncompatibleMethodOverride]
         if self.action == 'create':
             return EnrollmentCreateSerializer
         elif self.action == 'list':
@@ -517,7 +517,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     search_fields = ['content', 'user__username', 'course__title']
     ordering_fields = ['created_at', 'rating']
     
-    def get_serializer_class(self):
+    def get_serializer_class(self): # pyright: ignore[reportIncompatibleMethodOverride]
         if self.action == 'list':
             return CommentListSerializer
         return CommentSerializer
