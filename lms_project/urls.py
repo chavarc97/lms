@@ -37,12 +37,15 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
-    path('', app.views.index, name='index'),
+    path('', app.views.index, name='home'),
     path('api/lms/', include('app.urls')),
     path('admin/', admin.site.urls),
     
      # DRF browsable API login
     path('api-auth/', include('rest_framework.urls')),
+    
+    # Django Allauth (OAuth2 Google, email verification)
+    path('accounts/', include('allauth.urls')),
     
     # Swagger documentation
     re_path(r'^swagger(?P<format>\.json|\.yaml)$',

@@ -1,315 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPlatform - Learning Management System</title>
-    <style>
-        /* Reset and base styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f7fa;
-        }
-
-        /* Navigation */
-        nav {
-            background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        .nav-links a {
-            color: #4b5563;
-            text-decoration: none;
-            margin-left: 2rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #2563eb, #1e40af);
-            color: white;
-            padding: 8rem 2rem 4rem;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: #ffffff;
-            color: #2563eb;
-            padding: 0.8rem 2rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.3s ease;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Features Section */
-        .features {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .feature-card i {
-            font-size: 2rem;
-            color: #2563eb;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 1rem;
-            color: #1f2937;
-        }
-
-        /* Popular Courses Section */
-        .courses {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: #1f2937;
-        }
-
-        .course-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .course-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .course-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .course-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .course-content {
-            padding: 1.5rem;
-        }
-
-        .course-category {
-            color: #2563eb;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .course-title {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            color: #1f2937;
-        }
-
-        .course-info {
-            display: flex;
-            justify-content: space-between;
-            color: #6b7280;
-            font-size: 0.9rem;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1f2937;
-            color: white;
-            padding: 4rem 2rem;
-            margin-top: 4rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-links {
-            margin-bottom: 2rem;
-        }
-
-        .footer-links a {
-            color: white;
-            text-decoration: none;
-            margin: 0 1rem;
-            opacity: 0.8;
-        }
-
-        .footer-links a:hover {
-            opacity: 1;
-        }
-    </style>
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <a href="/" class="logo">EduPlatform</a>
-            <div class="nav-links">
-                <a href="#courses">Courses</a>
-                <a href="#features">Features</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
+{% extends 'base.html' %}
+{% block title %}Welcome to LMS{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center">
+            <h1 class="text-5xl font-bold mb-4">Aprende Sin Límites</h1>
+            <p class="text-xl text-blue-100 mb-8">Descubre miles de cursos en línea y transforma tu carrera</p>
+            <div class="flex justify-center gap-4">
+                {% if not user.is_authenticated %}
+                <a href="{% url 'registro' %}" class="px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors shadow-lg">
+                    Empezar Ahora
+                </a>
+                <button onclick="openModal()" class="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-blue-600 transition-colors">
+                    Iniciar Sesión
+                </button>
+                {% else %}
+                <a href="{% url 'perfil' %}" class="px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors shadow-lg">
+                    Mi Perfil
+                </a>
+                {% endif %}
             </div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Transform Your Future with Online Learning</h1>
-        <p>Access world-class education and unlock your potential with our cutting-edge learning platform.</p>
-        <a href="#courses" class="cta-button">Explore Courses</a>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="feature-card">
-            <i class="fas fa-laptop-code"></i>
-            <h3>Expert-Led Courses</h3>
-            <p>Learn from industry professionals and gain practical skills that matter.</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-clock"></i>
-            <h3>Learn at Your Pace</h3>
-            <p>Flexible learning schedule that fits your busy lifestyle.</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-certificate"></i>
-            <h3>Earn Certificates</h3>
-            <p>Get recognized for your achievements with verified certificates.</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-users"></i>
-            <h3>Community Support</h3>
-            <p>Join a global community of learners and educators.</p>
-        </div>
-    </section>
-
-    <!-- Popular Courses Section -->
-    <section class="courses" id="courses">
-        <h2 class="section-title">Popular Courses</h2>
-        <div class="course-grid">
-            <div class="course-card">
-                <img src="https://via.placeholder.com/400x200" alt="Course Image" class="course-image">
-                <div class="course-content">
-                    <div class="course-category">Programming</div>
-                    <h3 class="course-title">Python for Beginners</h3>
-                    <div class="course-info">
-                        <span><i class="fas fa-clock"></i> 20 hours</span>
-                        <span><i class="fas fa-star"></i> 4.8</span>
-                    </div>
-                </div>
+    </div>
+</div>
+<!-- Stats Section -->
+<div class="bg-gray-50 border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div>
+                <div class="text-3xl font-bold text-blue-600">{{ courses|length }}</div>
+                <div class="text-gray-600">Cursos Disponibles</div>
             </div>
-            <div class="course-card">
-                <img src="https://via.placeholder.com/400x200" alt="Course Image" class="course-image">
-                <div class="course-content">
-                    <div class="course-category">Web Development</div>
-                    <h3 class="course-title">Advanced JavaScript</h3>
-                    <div class="course-info">
-                        <span><i class="fas fa-clock"></i> 25 hours</span>
-                        <span><i class="fas fa-star"></i> 4.9</span>
-                    </div>
-                </div>
+            <div>
+                <div class="text-3xl font-bold text-purple-600">1000+</div>
+                <div class="text-gray-600">Estudiantes</div>
             </div>
-            <div class="course-card">
-                <img src="https://via.placeholder.com/400x200" alt="Course Image" class="course-image">
-                <div class="course-content">
-                    <div class="course-category">Data Science</div>
-                    <h3 class="course-title">Machine Learning Basics</h3>
-                    <div class="course-info">
-                        <span><i class="fas fa-clock"></i> 30 hours</span>
-                        <span><i class="fas fa-star"></i> 4.7</span>
-                    </div>
-                </div>
+            <div>
+                <div class="text-3xl font-bold text-pink-600">50+</div>
+                <div class="text-gray-600">Instructores</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-indigo-600">4.8★</div>
+                <div class="text-gray-600">Calificación</div>
             </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#about">About Us</a>
-                <a href="#privacy">Privacy Policy</a>
-                <a href="#terms">Terms of Service</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <p>&copy; 2025 EduPlatform. All rights reserved.</p>
+    </div>
+</div>
+<!-- Courses Section -->
+<div class="bg-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-gray-900 mb-3">Explora Nuestros Cursos</h2>
+            <p class="text-lg text-gray-600">Aprende a tu ritmo con instructores expertos</p>
         </div>
-    </footer>
-</body>
 
-</html>
+        <!-- Filters (Optional - can be added later) -->
+        <div class="flex flex-wrap gap-2 mb-8 justify-center">
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-full text-sm font-medium hover:bg-blue-700 transition-colors">
+                Todos
+            </button>
+            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors">
+                Desarrollo Web
+            </button>
+            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors">
+                Ciencia de Datos
+            </button>
+            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors">
+                Diseño
+            </button>
+            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-300 transition-colors">
+                Marketing
+            </button>
+        </div>
+
+        <!-- Course Grid -->
+        {% if courses and courses|length > 0 %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for course in courses %}
+            {% include "partials/course_card.html" with course=course %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-16">
+            <svg class="mx-auto h-24 w-24 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">No hay cursos disponibles</h3>
+            <p class="text-gray-600">Vuelve pronto para ver nuevos cursos</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+    <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl font-bold mb-4">¿Listo para empezar tu aprendizaje?</h2>
+        <p class="text-xl text-blue-100 mb-8">Únete a miles de estudiantes que ya están mejorando sus habilidades</p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'registro' %}" class="inline-block px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors shadow-lg text-lg">
+            Registrarse Gratis
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

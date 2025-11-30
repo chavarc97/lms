@@ -405,7 +405,7 @@ class Command(BaseCommand):
                 self.stdout.write(f'  ✓ Inscripción creada: {enrollment.user.username} en {enrollment.course.title}')
                 
                 # Crear progreso de lecciones
-                lessons = enrollment.course.lessons.all()
+                lessons = enrollment.course.lessons.all() # type: ignore
                 lessons_completed = int(len(lessons) * (enrollment.progress_percentage / 100))
                 
                 for i, lesson in enumerate(lessons):

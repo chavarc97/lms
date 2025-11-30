@@ -1,0 +1,12 @@
+{% load account %}{% user_display user as user_display %}{% load i18n %}{% autoescape off %}{% blocktrans %}Hola {{ user_display }},
+
+Has recibido este correo porque el usuario en {{ site_name }} ha proporcionado tu dirección de correo electrónico para registrar una cuenta.
+
+Para confirmar que esto es correcto, por favor haz clic en el siguiente enlace:
+{{ activate_url }}
+
+Si no realizaste esta solicitud, puedes ignorar este correo de forma segura.
+
+Gracias,
+El equipo de {{ site_name }}
+{% endblocktrans %}{% endautoescape %}

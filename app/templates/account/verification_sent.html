@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Verificación enviada" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <div class="px-6 py-8 sm:p-10 text-center">
+                <!-- Icon -->
+                <div class="mb-6">
+                    <div class="mx-auto h-24 w-24 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="h-12 w-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Title -->
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">
+                    {% trans "Verifica tu correo electrónico" %}
+                </h1>
+                
+                <!-- Message -->
+                <div class="space-y-4 mb-8">
+                    <p class="text-lg text-gray-700">
+                        {% blocktrans %}
+                        Hemos enviado un correo electrónico de confirmación a <strong class="text-indigo-600">{{ email }}</strong>.
+                        {% endblocktrans %}
+                    </p>
+                    
+                    <p class="text-gray-600">
+                        {% trans "Por favor, revisa tu bandeja de entrada y haz clic en el enlace de confirmación para activar tu cuenta." %}
+                    </p>
+                </div>
+                
+                <!-- Info Alert -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 rounded-r-lg p-4 mb-8">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-blue-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3 text-left">
+                            <p class="text-sm font-medium text-blue-800">
+                                {% trans "¿No recibiste el correo?" %}
+                            </p>
+                            <p class="text-sm text-blue-700 mt-1">
+                                {% trans "Revisa tu carpeta de spam o correo no deseado." %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Button -->
+                <a href="{% url 'home' %}" 
+                   class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-md transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    {% trans "Volver al inicio" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -5,7 +5,9 @@ from .views import (
     CourseCategoryViewSet, DifficultyLevelViewSet, CourseStatusViewSet,
     LessonTypeViewSet, EnrollmentStatusViewSet,
     CourseViewSet, LessonViewSet, LessonProgressViewSet,
-    EnrollmentViewSet, CommentViewSet
+    EnrollmentViewSet, CommentViewSet,
+    iniciar_sesion, registro, cerrar_sesion, perfil, enroll_course, list_courses,
+    activate_account, course_detail, my_courses, verification_sent
 )
 
 # Crear el router y registrar los ViewSets
@@ -33,4 +35,14 @@ router.register(r'comments', CommentViewSet, basename='comment')
 
 urlpatterns = [
     path('', include(router.urls)),
+    path('registro/', registro, name='registro'),
+    path('verification-sent/', verification_sent, name='verification_sent'),
+    path('login/', iniciar_sesion, name='login'),
+    path('logout/', cerrar_sesion, name='logout'),
+    path('activate/<uidb64>/<token>/', activate_account, name='activate'),
+    path('perfil/', perfil, name='perfil'),
+    path('my-courses/', my_courses, name='my_courses'),
+    path('course/<slug:slug>/', course_detail, name='course_detail'),
+    path('enroll/<int:course_id>/', enroll_course, name='enroll_course'),
+    path('ajax/courses/', list_courses, name='list_courses'),
 ]

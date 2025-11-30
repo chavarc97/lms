@@ -1,0 +1,160 @@
+{% load account %}{% user_display user as user_display %}{% load i18n %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Confirma tu correo electrónico" %}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f3f4f6;
+            line-height: 1.6;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header p {
+            margin: 10px 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px 30px;
+            color: #374151;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+        .message {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #4b5563;
+        }
+        .button-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .confirm-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s;
+        }
+        .confirm-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(102, 126, 234, 0.5);
+        }
+        .alternative-link {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9fafb;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .alternative-link p {
+            margin: 0 0 10px;
+        }
+        .alternative-link a {
+            color: #667eea;
+            word-break: break-all;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>{% trans "Confirma tu correo electrónico" %}</h1>
+            <p>{{ site_name }}</p>
+        </div>
+        
+        <div class="content">
+            <p class="greeting">{% blocktrans %}Hola {{ user_display }},{% endblocktrans %}</p>
+            
+            <p class="message">
+                {% blocktrans %}
+                Has recibido este correo porque el usuario en {{ site_name }} ha proporcionado tu dirección de correo electrónico para registrar una cuenta.
+                {% endblocktrans %}
+            </p>
+            
+            <p class="message">
+                {% trans "Para confirmar que esto es correcto, por favor haz clic en el siguiente botón:" %}
+            </p>
+            
+            <div class="button-container">
+                <a href="{{ activate_url }}" class="confirm-button">
+                    {% trans "Confirmar mi correo electrónico" %}
+                </a>
+            </div>
+            
+            <div class="alternative-link">
+                <p><strong>{% trans "¿El botón no funciona?" %}</strong></p>
+                <p>{% trans "Copia y pega el siguiente enlace en tu navegador:" %}</p>
+                <a href="{{ activate_url }}">{{ activate_url }}</a>
+            </div>
+            
+            <p class="message" style="margin-top: 30px; font-size: 14px;">
+                {% trans "Si no realizaste esta solicitud, puedes ignorar este correo de forma segura." %}
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>{% trans "Gracias," %}</p>
+            <p><strong>{% blocktrans %}El equipo de {{ site_name }}{% endblocktrans %}</strong></p>
+        </div>
+    </div>
+</body>
+</html>

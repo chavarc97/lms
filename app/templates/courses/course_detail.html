@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - LMS{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <h1 class="text-4xl font-bold mb-4">{{ course.title }}</h1>
+                
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium">
+                        {{ course.category.name }}
+                    </span>
+                    {% if course.difficulty_level %}
+                    <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium">
+                        {{ course.difficulty_level.level_name }}
+                    </span>
+                    {% endif %}
+                    {% if course.status %}
+                    <span class="px-3 py-1 bg-green-400/30 backdrop-blur-sm rounded-full text-sm font-medium">
+                        {{ course.status.status_name }}
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div class="space-y-2 text-blue-100">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>{{ course.instructor.get_full_name|default:course.instructor.username }}</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>{{ total_duration }} minutos</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                            </svg>
+                            <span>{{ lessons_count }} lecciones</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7 2a1 1 0 011 1v1h3a1 1 0 110 2H9.578a18.87 18.87 0 01-1.724 4.78c.29.354.596.696.914 1.026a1 1 0 11-1.44 1.389c-.188-.196-.373-.396-.554-.6a19.098 19.098 0 01-3.107 3.567 1 1 0 01-1.334-1.49 17.087 17.087 0 003.13-3.733 18.992 18.992 0 01-1.487-2.494 1 1 0 111.79-.89c.234.47.489.928.764 1.372.417-.934.752-1.913.997-2.927H3a1 1 0 110-2h3V3a1 1 0 011-1zm6 6a1 1 0 01.894.553l2.991 5.982a.869.869 0 01.02.037l.99 1.98a1 1 0 11-1.79.895L15.383 16h-4.764l-.724 1.447a1 1 0 11-1.788-.894l.99-1.98.019-.038 2.99-5.982A1 1 0 0113 8zm-1.382 6h2.764L13 11.236 11.618 14z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>{{ course.language|upper }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if course.price > 0 %}
+                <div class="mt-4">
+                    <span class="text-4xl font-bold">${{ course.price }}</span>
+                </div>
+                {% else %}
+                <div class="mt-4">
+                    <span class="px-4 py-2 bg-green-500 text-white text-xl font-bold rounded-lg inline-block">GRATIS</span>
+                </div>
+                {% endif %}
+            </div>
+            
+            {% if course.thumbnail %}
+            <div class="lg:col-span-1">
+                <img src="{{ course.thumbnail.url }}" 
+                     alt="{{ course.title }}"
+                     class="w-full h-64 object-cover rounded-lg shadow-xl">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="bg-gray-50 min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Course Description -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
+                        <h2 class="text-2xl font-bold text-white">Descripción del Curso</h2>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 leading-relaxed">{{ course.description }}</p>
+                    </div>
+                </div>
+                
+                <!-- Learning Objectives -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-500 px-6 py-4">
+                        <h2 class="text-2xl font-bold text-white">Objetivos de Aprendizaje</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-gray-700 leading-relaxed whitespace-pre-line">{{ course.learning_objectives }}</div>
+                    </div>
+                </div>
+                
+                <!-- Requirements -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-gradient-to-r from-orange-500 to-red-500 px-6 py-4">
+                        <h2 class="text-2xl font-bold text-white">Requisitos</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-gray-700 leading-relaxed whitespace-pre-line">{{ course.requirements }}</div>
+                    </div>
+                </div>
+                
+                <!-- Course Curriculum -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-4">
+                        <h2 class="text-2xl font-bold text-white">Contenido del Curso</h2>
+                    </div>
+                    <div class="p-6">
+                        {% if lessons %}
+                        <div class="space-y-4">
+                            {% for lesson in lessons %}
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-200">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div class="flex-grow">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                                            {{ lesson.order_index }}. {{ lesson.title }}
+                                        </h3>
+                                        <p class="text-sm text-gray-600 mb-2">{{ lesson.description|truncatewords:20 }}</p>
+                                        {% if lesson.lesson_type %}
+                                        <span class="text-xs text-gray-500">Tipo: {{ lesson.lesson_type.type_name }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex flex-col gap-2 items-end flex-shrink-0">
+                                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
+                                            {{ lesson.duration_minutes }} min
+                                        </span>
+                                        {% if lesson.is_free %}
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">
+                                            Vista previa
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-gray-500 text-center py-8">No hay lecciones disponibles aún.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Reviews -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 px-6 py-4">
+                        <h2 class="text-2xl font-bold text-white">Reseñas</h2>
+                    </div>
+                    <div class="p-6">
+                        {% if reviews %}
+                        <div class="space-y-6">
+                            {% for review in reviews %}
+                            <div class="border-b border-gray-200 pb-6 last:border-b-0">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">{{ review.user.username }}</p>
+                                        {% if review.rating %}
+                                        <div class="flex gap-1 mt-1">
+                                            {% for i in "12345" %}
+                                                {% if forloop.counter <= review.rating %}
+                                                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                </svg>
+                                                {% else %}
+                                                <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                </svg>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <span class="text-sm text-gray-500">{{ review.created_at|date:"d/m/Y" }}</span>
+                                </div>
+                                <p class="text-gray-700">{{ review.content }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-gray-500 text-center py-8">No hay reseñas aún.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg sticky top-8 overflow-hidden">
+                    <div class="p-6 space-y-6">
+                        {% if user.is_authenticated %}
+                            {% if is_enrolled %}
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <p class="text-green-700 font-semibold">Ya estás inscrito en este curso</p>
+                                </div>
+                            </div>
+                            {% if enrollment %}
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-semibold text-gray-700">Progreso</span>
+                                    <span class="text-sm font-bold text-blue-600">{{ enrollment.progress_percentage }}%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-3 rounded-full transition-all duration-300" 
+                                         style="width: {{ enrollment.progress_percentage }}%">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            <a href="{% url 'my_courses' %}" 
+                               class="block w-full text-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-md hover:shadow-lg">
+                                Ir a Mis Cursos
+                            </a>
+                            {% else %}
+                            <form method="post" action="{% url 'enroll_course' course.id %}">
+                                {% csrf_token %}
+                                <button type="submit" 
+                                        class="w-full px-6 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-lg font-bold rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                    Inscribirse Ahora
+                                </button>
+                            </form>
+                            {% endif %}
+                        {% else %}
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                            <p class="text-blue-700">
+                                Por favor <a href="{% url 'login' %}" class="font-semibold underline hover:text-blue-900">inicia sesión</a> para inscribirte en este curso.
+                            </p>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="border-t border-gray-200 pt-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Detalles del Curso</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm text-gray-600">Duración</p>
+                                        <p class="font-semibold text-gray-900">{{ course.duration_hours }} horas</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm text-gray-600">Lecciones</p>
+                                        <p class="font-semibold text-gray-900">{{ lessons_count }}</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm text-gray-600">Nivel</p>
+                                        <p class="font-semibold text-gray-900">
+                                            {% if course.difficulty_level %}
+                                            {{ course.difficulty_level.level_name }}
+                                            {% else %}
+                                            No especificado
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm text-gray-600">Publicado</p>
+                                        <p class="font-semibold text-gray-900">
+                                            {% if course.published_at %}
+                                            {{ course.published_at|date:"d/m/Y" }}
+                                            {% else %}
+                                            No publicado
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -68,7 +68,7 @@ class Course(models.Model):
     difficulty_level = models.ForeignKey(DifficultyLevel, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(CourseStatus, on_delete=models.SET_NULL, null=True)
     thumbnail = models.ImageField(upload_to='course_thumbnails/', null=True, blank=True)
-    price = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0.00) # type: ignore
     duration_hours = models.PositiveIntegerField()
     language = models.CharField(max_length=2, default='en')
     requirements = models.TextField()
@@ -125,7 +125,7 @@ class Enrollment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='enrollments')
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='enrollments')
     status = models.ForeignKey(EnrollmentStatus, on_delete=models.SET_NULL, null=True)
-    progress_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0.00)
+    progress_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0.00) # type: ignore
     enrolled_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     last_accessed_at = models.DateTimeField(auto_now=True)

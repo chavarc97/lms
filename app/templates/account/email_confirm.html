@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Confirma tu correo electrónico" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <div class="px-6 py-8 sm:p-10">
+                <div class="text-center mb-8">
+                    <div class="mx-auto h-24 w-24 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="h-12 w-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-900">
+                        {% trans "Confirma tu dirección de correo electrónico" %}
+                    </h1>
+                </div>
+                
+                {% if confirmation %}
+                    <div class="text-center space-y-6">
+                        <p class="text-lg text-gray-700">
+                            {% blocktrans with confirmation.email_address.email as email %}
+                            Por favor confirma que <strong class="text-indigo-600">{{ email }}</strong> es una dirección de correo electrónico para el usuario <strong>{{ confirmation.email_address.user }}</strong>.
+                            {% endblocktrans %}
+                        </p>
+                        
+                        <form method="post" action="{% url 'account_confirm_email' confirmation.key %}" class="mt-8">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                    class="inline-flex items-center px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-md transition-colors duration-200 text-lg">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                {% trans "Confirmar" %}
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="bg-red-50 border-l-4 border-red-500 rounded-r-lg p-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <svg class="h-6 w-6 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                {% url 'account_email' as email_url %}
+                                <p class="text-sm text-red-800">
+                                    {% blocktrans %}
+                                    Este enlace de confirmación de correo electrónico ha expirado o no es válido. 
+                                    Por favor <a href="{{ email_url }}" class="font-medium underline hover:text-red-900">solicita uno nuevo</a>.
+                                    {% endblocktrans %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <a href="{% url 'home' %}" 
+                           class="inline-flex items-center text-indigo-600 hover:text-indigo-700 font-medium">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                            {% trans "Volver al inicio" %}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

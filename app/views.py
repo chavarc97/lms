@@ -1,12 +1,19 @@
-from rest_framework import viewsets, status, filters
+from rest_framework import viewsets, status, filters, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
+from rest_framework.filters import SearchFilter, OrderingFilter
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404, redirect
 from django.utils import timezone
+from django.http import JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
-from django.shortcuts import render
+from .forms import RegistroForm
 
 from .models import (
     Profile, Course_Category, DifficultyLevel, CourseStatus,
@@ -25,8 +32,249 @@ from .serializers import (
 
 # =================== HOME ===================
 def index(request):
-    return render(request, 'index.html')
+        # Fetch all published courses
+    courses = Course.objects.filter(
+        published_at__isnull=False
+    ).select_related(
+        'instructor', 'category', 'difficulty_level', 'status'
+    ).order_by('-created_at')
+    
+    context = {
+        'courses': courses,
+    }
+    return render(request, 'index.html', context)
 
+# AUTH Views
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.set_password(form.cleaned_data['password'])
+            user.is_active = False  # User inactive until email is verified
+            user.save()
+            
+            # Create profile for the user
+            Profile.objects.get_or_create(user=user)
+            
+            # Send activation email
+            from django.utils.http import urlsafe_base64_encode
+            from django.utils.encoding import force_bytes
+            from django.contrib.auth.tokens import default_token_generator
+            from django.template.loader import render_to_string
+            from django.core.mail import EmailMultiAlternatives
+            from django.urls import reverse
+            
+            mail_subject = 'Activa tu cuenta en LMS'
+            
+            # Generate token and uid
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            token = default_token_generator.make_token(user)
+            
+            # Build absolute URL for activation
+            activation_path = reverse('activate', kwargs={'uidb64': uid, 'token': token})
+            activation_url = request.build_absolute_uri(activation_path)
+            
+            # Render HTML email
+            html_message = render_to_string('registration/activation_email.html', {
+                'user': user,
+                'activation_url': activation_url,
+            })
+            
+            # Create plain text version
+            text_message = f"""
+Hola {user.username},
+
+Gracias por registrarte en LMS.
+
+Para activar tu cuenta, por favor visita el siguiente enlace:
+{activation_url}
+
+Si no creaste esta cuenta, puedes ignorar este mensaje.
+
+Saludos,
+El equipo de LMS
+            """
+            
+            # Send email with both HTML and text versions
+            email = EmailMultiAlternatives(
+                mail_subject,
+                text_message,
+                to=[user.email]
+            )
+            email.attach_alternative(html_message, "text/html")
+            email.send()
+            
+            # Redirect to verification sent page with email context
+            request.session['verification_email'] = user.email
+            return redirect('verification_sent')
+    else:
+        form = RegistroForm()
+    return render(request, 'users/registro.html', {'form': form})
+
+
+def iniciar_sesion(request):
+    # Detect whether a Google SocialApp is configured for allauth so the
+    # template can safely show/hide the provider login link.
+    google_provider_enabled = False
+    try:
+        from allauth.socialaccount.models import SocialApp
+        google_provider_enabled = SocialApp.objects.filter(
+            provider='google').exists()
+    except Exception:
+        # allauth may not be available or DB may not have SocialApp entries.
+        google_provider_enabled = False
+
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('perfil')
+        else:
+            messages.error(request, 'Credenciales incorrectas')
+            # Redirect to home so the base template (which contains the login modal)
+            # will render the messages and our JS will keep the modal open.
+            return redirect('home')
+    return render(request, 'users/login.html', {'google_provider_enabled': google_provider_enabled})
+
+def cerrar_sesion(request):
+    logout(request)
+    messages.success(request, 'Sesión cerrada exitosamente')
+    return redirect('home')
+
+def activate_account(request, uidb64, token):
+    """Activate user account with email verification token"""
+    from django.utils.http import urlsafe_base64_decode
+    from django.utils.encoding import force_str
+    from django.contrib.auth.tokens import default_token_generator
+    
+    try:
+        uid = force_str(urlsafe_base64_decode(uidb64))
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        user = None
+    
+    if user is not None and default_token_generator.check_token(user, token):
+        user.is_active = True
+        user.save()
+        messages.success(request, '¡Tu cuenta ha sido activada exitosamente! Ahora puedes iniciar sesión.')
+        return redirect('home')
+    else:
+        messages.error(request, 'El enlace de activación es inválido o ha expirado.')
+        return redirect('home')
+
+def verification_sent(request):
+    """Display verification email sent page"""
+    email = request.session.get('verification_email', '')
+    return render(request, 'users/verification_sent.html', {'email': email})
+
+@login_required
+def perfil(request):
+    return render(request, 'users/perfil.html')
+
+def course_detail(request, slug):
+    """Display detailed information about a course"""
+    course = get_object_or_404(
+        Course.objects.select_related('instructor', 'category', 'difficulty_level', 'status')
+        .prefetch_related('lessons'),
+        slug=slug
+    )
+    
+    # Check if user is enrolled
+    is_enrolled = False
+    enrollment = None
+    if request.user.is_authenticated:
+        enrollment = Enrollment.objects.filter(user=request.user, course=course).first()
+        is_enrolled = enrollment is not None
+    
+    # Get course lessons
+    lessons = course.lessons.filter(is_published=True).order_by('order_index')
+    total_duration = sum(lesson.duration_minutes for lesson in lessons)
+    
+    # Get course reviews
+    reviews = Comment.objects.filter(course=course, is_review=True).select_related('user')
+    
+    context = {
+        'course': course,
+        'is_enrolled': is_enrolled,
+        'enrollment': enrollment,
+        'lessons': lessons,
+        'lessons_count': lessons.count(),
+        'total_duration': total_duration,
+        'reviews': reviews,
+    }
+    return render(request, 'courses/course_detail.html', context)
+
+@login_required
+def my_courses(request):
+    """Display list of courses the user is enrolled in"""
+    enrollments = Enrollment.objects.filter(
+        user=request.user
+    ).select_related(
+        'course', 'course__instructor', 'course__category', 'status'
+    ).prefetch_related(
+        'course__lessons'
+    ).order_by('-enrolled_at')
+    
+    context = {
+        'enrollments': enrollments,
+    }
+    return render(request, 'courses/my_courses.html', context)
+
+@login_required
+def enroll_course(request, course_id):
+    """Enroll user in a course"""
+    course = get_object_or_404(Course, id=course_id)
+    
+    if request.method == 'POST':
+        # Check if already enrolled
+        existing_enrollment = Enrollment.objects.filter(
+            user=request.user,
+            course=course
+        ).first()
+        
+        if existing_enrollment:
+            messages.info(request, f'Ya estás inscrito en "{course.title}"')
+        else:
+            # Get or create "active" enrollment status
+            active_status, _ = EnrollmentStatus.objects.get_or_create(
+                status_name='active',
+                defaults={'description': 'Active enrollment'}
+            )
+            
+            # Create enrollment
+            enrollment = Enrollment.objects.create(
+                user=request.user,
+                course=course,
+                status=active_status,
+                progress_percentage=0
+            )
+            
+            # Create progress records for all lessons
+            lessons = course.lessons.all()  # type: ignore
+            for lesson in lessons:
+                LessonProgress.objects.create(
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    is_completed=False
+                )
+            
+            messages.success(request, f'¡Te has inscrito exitosamente en "{course.title}"!')
+    
+    return redirect('course_detail', slug=course.slug)
+
+def list_courses(request):
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest' and request.method == 'GET':
+        courses = list(Course.objects.all().values(
+            'id', 'title', 'description'))
+        return JsonResponse({'courses': courses})
+    return JsonResponse({'error': 'bad request'}, status=400)
+
+
+#==========================================================
+# REST Views
 # ==================== USER & PROFILE ====================
 
 class UserViewSet(viewsets.ModelViewSet):
@@ -112,6 +360,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['is_instructor']
     search_fields = ['user__username', 'bio']
+
 
 
 # ==================== LOOKUPS (Categorías, Niveles, Estados, etc.) ====================

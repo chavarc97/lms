@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis Cursos - LMS{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold mb-2">Mis Cursos</h1>
+        <p class="text-blue-100">Continúa tu viaje de aprendizaje</p>
+    </div>
+</div>
+
+<div class="bg-gray-50 min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if enrollments %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for enrollment in enrollments %}
+            <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <!-- Course Thumbnail -->
+                {% if enrollment.course.thumbnail %}
+                <div class="relative w-full h-48 overflow-hidden bg-gray-200 flex items-center justify-center">
+                    <img src="{{ enrollment.course.thumbnail.url }}" 
+                         alt="{{ enrollment.course.title }}"
+                         class="max-w-full max-h-full w-auto h-auto object-contain">
+                </div>
+                {% else %}
+                <div class="w-full h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                    <span class="text-white text-6xl">📚</span>
+                </div>
+                {% endif %}
+                
+                <div class="p-6 flex flex-col flex-grow">
+                    <!-- Course Title -->
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-2">
+                        {{ enrollment.course.title }}
+                    </h3>
+                    
+                    <!-- Course Description -->
+                    <p class="text-sm text-gray-600 mb-4 line-clamp-2">
+                        {{ enrollment.course.description|truncatewords:15 }}
+                    </p>
+                    
+                    <!-- Instructor -->
+                    <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>{{ enrollment.course.instructor.get_full_name|default:enrollment.course.instructor.username }}</span>
+                    </div>
+                    
+                    <!-- Enrolled Date -->
+                    <div class="flex items-center gap-2 text-sm text-gray-600 mb-4">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Inscrito: {{ enrollment.enrolled_at|date:"d/m/Y" }}</span>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-semibold text-gray-700">Progreso</span>
+                            <span class="text-sm font-bold text-blue-600">{{ enrollment.progress_percentage }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2.5 rounded-full transition-all duration-300" 
+                                 style="width: {{ enrollment.progress_percentage }}%">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Badge -->
+                    <div class="mb-4 flex items-center gap-2">
+                        {% if enrollment.status %}
+                            {% if enrollment.status.status_name == 'active' %}
+                            <span class="px-3 py-1 text-xs font-semibold bg-green-100 text-green-700 rounded-full">Activo</span>
+                            {% elif enrollment.status.status_name == 'completed' %}
+                            <span class="px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full">Completado</span>
+                            {% else %}
+                            <span class="px-3 py-1 text-xs font-semibold bg-gray-100 text-gray-700 rounded-full">{{ enrollment.status.status_name }}</span>
+                            {% endif %}
+                        {% endif %}
+                        
+                        {% if enrollment.completed_at %}
+                        <div class="flex items-center gap-1 text-xs text-green-600">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>{{ enrollment.completed_at|date:"d/m/Y" }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Course Info -->
+                    <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                            </svg>
+                            <span>{{ enrollment.course.lessons.count }} lecciones</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>{{ enrollment.course.duration_hours }}h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Button -->
+                    <div class="mt-auto">
+                        <a href="{% url 'course_detail' enrollment.course.slug %}" 
+                           class="block w-full text-center px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-md hover:shadow-lg">
+                            {% if enrollment.progress_percentage == 0 %}
+                            Comenzar Curso
+                            {% elif enrollment.progress_percentage == 100 %}
+                            Revisar Curso
+                            {% else %}
+                            Continuar Aprendiendo
+                            {% endif %}
+                        </a>
+                    </div>
+                    
+                    {% if enrollment.last_accessed_at %}
+                    <p class="text-xs text-gray-500 text-center mt-3">
+                        Último acceso: {{ enrollment.last_accessed_at|date:"d/m/Y H:i" }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+                <div class="mb-6">
+                    <svg class="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">No estás inscrito en ningún curso aún</h2>
+                <p class="text-lg text-gray-600 mb-8">Explora nuestro catálogo de cursos y comienza tu viaje de aprendizaje.</p>
+                <a href="{% url 'home' %}" 
+                   class="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Explorar Cursos
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

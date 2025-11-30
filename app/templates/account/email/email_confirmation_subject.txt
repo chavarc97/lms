@@ -1,0 +1,4 @@
+{% load i18n %}
+{% autoescape off %}
+{% blocktrans %}Confirma tu correo electrónico en {{ site_name }}{% endblocktrans %}
+{% endautoescape %}
